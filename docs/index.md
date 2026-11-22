@@ -22,7 +22,9 @@ The local API is unofficial, but is faster and has more features, while the clou
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=RogerSelwyn&repository=GeniusHub)
 
 You can either use Marketplace or install the component manually:
-- **Marketplace** - search for and install GeniusHub Alt
+- **Marketplace** 
+  - Add this repostory as a custom repository
+  - If needed search for and install GeniusHub Alt
 
 - **Manual** - Put the files from `/custom_components/geniushub_alt/` in your folder `<config directory>/custom_components/geniushub_alt/`
 
