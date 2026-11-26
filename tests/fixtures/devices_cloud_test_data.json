@@ -147,5 +147,13 @@
     "type": "Radiator Valve",
     "assignedZones": [{ "name": "Guest room" }],
     "state": { "batteryLevel": 92, "setTemperature": 4 }
+  },
+  {
+    "id": "100",
+    "assignedZones": [{ "name": "Hot Water" }],
+    "state": {
+            "outputOnOff": false,
+            "measuredTemperature": 45.5
+        }
   }
 ]
