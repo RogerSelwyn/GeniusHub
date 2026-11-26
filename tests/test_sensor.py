@@ -8,7 +8,7 @@ from syrupy.assertion import SnapshotAssertion
 
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers import device_registry as dr, entity_registry as er
 
 from . import setup_integration
 
@@ -18,6 +18,7 @@ async def test_cloud_all_sensors(
     hass: HomeAssistant,
     mock_cloud_config_entry: MockConfigEntry,
     entity_registry: er.EntityRegistry,
+    device_registry: dr.DeviceRegistry,
     snapshot: SnapshotAssertion,
 ) -> None:
     """Test the creation of the Genius Hub sensors."""
@@ -25,6 +26,9 @@ async def test_cloud_all_sensors(
         await setup_integration(hass, mock_cloud_config_entry)
 
     await snapshot_platform(hass, entity_registry, snapshot, mock_cloud_config_entry.entry_id)
+    device_registry = dr.async_get(hass)
+    devices = dr.async_entries_for_config_entry(device_registry, mock_cloud_config_entry.entry_id)
+    assert len(devices) == 28
 
 
 @pytest.mark.usefixtures("mock_geniushub_local")
