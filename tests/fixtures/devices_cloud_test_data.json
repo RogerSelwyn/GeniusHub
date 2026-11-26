@@ -79,6 +79,11 @@
     "state": { "outputOnOff": "False" }
   },
   {
+    "id": "23",
+    "assignedZones": [{ "name": "West Berlin" }],
+    "state": { "outputOnOff": "False" }
+  },
+  {
     "id": "50",
     "type": "Room Sensor",
     "assignedZones": [{ "name": "Study" }],
@@ -146,7 +151,7 @@
     "id": "90",
     "type": "Radiator Valve",
     "assignedZones": [{ "name": "Guest room" }],
-    "state": { "batteryLevel": 92, "setTemperature": 4 }
+    "state": { "batteryLevel": 255, "setTemperature": 4 }
   },
   {
     "id": "100",

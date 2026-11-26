@@ -45,9 +45,15 @@ def zones() -> list[dict[str, Any]]:
 
 
 @pytest.fixture(scope="package")
-def devices() -> list[dict[str, Any]]:
+def devices_cloud() -> list[dict[str, Any]]:
     """Return a list of devices."""
     return load_json_array_fixture("devices_cloud_test_data.json", DOMAIN)
+
+
+@pytest.fixture(scope="package")
+def devices_local() -> list[dict[str, Any]]:
+    """Return a list of devices."""
+    return load_json_array_fixture("devices_local_test_data.json", DOMAIN)
 
 
 @pytest.fixture(scope="package")
@@ -59,7 +65,7 @@ def issues() -> list[dict[str, Any]]:
 @pytest.fixture
 def mock_geniushub_cloud(
     zones: list[dict[str, Any]],  # pylint: disable=redefined-outer-name
-    devices: list[dict[str, Any]],  # pylint: disable=redefined-outer-name
+    devices_cloud: list[dict[str, Any]],  # pylint: disable=redefined-outer-name
     issues: list[dict[str, Any]],  # pylint: disable=redefined-outer-name
 ) -> Generator[MagicMock]:
     """Mock a GeniusHub."""
@@ -73,7 +79,33 @@ def mock_geniushub_cloud(
         client.zone_by_name = {z["name"]: GeniusZone(z["id"], z, client) for z in zones}
         client.zone_objs = genius_zones
         client._zones = genius_zones  # noqa: SLF001
-        genius_devices = [GeniusDevice(d["id"], d, client) for d in devices]
+        genius_devices = [GeniusDevice(d["id"], d, client) for d in devices_cloud]
+        client.device_objs = genius_devices
+        client._devices = genius_devices  # noqa: SLF001
+        client.issues = issues
+        client.api_version = 1
+        client.uid = "mock_uid"
+        yield client
+
+
+@pytest.fixture
+def mock_geniushub_local(
+    zones: list[dict[str, Any]],  # pylint: disable=redefined-outer-name
+    devices_local: list[dict[str, Any]],  # pylint: disable=redefined-outer-name
+    issues: list[dict[str, Any]],  # pylint: disable=redefined-outer-name
+) -> Generator[MagicMock]:
+    """Mock a GeniusHub."""
+    with patch(
+        "custom_components.geniushub_alt.GeniusHub",
+        autospec=True,
+    ) as mock_client:
+        client = mock_client.return_value
+        genius_zones = [GeniusZone(z["id"], z, client) for z in zones]
+        client.zone_by_id = {z["id"]: GeniusZone(z["id"], z, client) for z in zones}
+        client.zone_by_name = {z["name"]: GeniusZone(z["id"], z, client) for z in zones}
+        client.zone_objs = genius_zones
+        client._zones = genius_zones  # noqa: SLF001
+        genius_devices = [GeniusDevice(d["id"], d, client) for d in devices_local]
         client.device_objs = genius_devices
         client._devices = genius_devices  # noqa: SLF001
         client.issues = issues
