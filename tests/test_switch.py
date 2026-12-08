@@ -85,7 +85,7 @@ async def test_turn_off(
     service_data: dict[str, int],
     expected_mode: str,
 ) -> None:
-    """Test turning on a switch zone overrides it for a duration in seconds."""
+    """Test turning off a switch."""
     with patch("custom_components.geniushub_alt.PLATFORMS", [Platform.SWITCH]):
         await setup_integration(hass, mock_cloud_config_entry)
 
