@@ -68,7 +68,7 @@ async def test_set_mode(
     service_data: dict[str, int],
     expected_mode: str,
 ) -> None:
-    """Test turning on a switch zone overrides it for a duration in seconds."""
+    """Test setting modes on a climate."""
     with patch("custom_components.geniushub_alt.PLATFORMS", [Platform.CLIMATE]):
         await setup_integration(hass, mock_cloud_config_entry)
 
@@ -107,7 +107,7 @@ async def test_set_override(
     expected_temperature: str,
     expected_duration: int,
 ) -> None:
-    """Test turning on a switch zone overrides it for a duration in seconds."""
+    """Test setting overrides for a duration in seconds on a climate."""
     with patch("custom_components.geniushub_alt.PLATFORMS", [Platform.CLIMATE]):
         await setup_integration(hass, mock_cloud_config_entry)
 
@@ -137,7 +137,7 @@ async def test_set_footprint_error(
     service_data: dict[str, int],
     expected_mode: str,
 ) -> None:
-    """Test turning on a switch zone overrides it for a duration in seconds."""
+    """Test for service validation error on zone with no PIR."""
     with patch("custom_components.geniushub_alt.PLATFORMS", [Platform.CLIMATE]):
         await setup_integration(hass, mock_cloud_config_entry)
 
