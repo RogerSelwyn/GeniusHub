@@ -19,7 +19,7 @@ class GeniusHubService(StrEnum):
     SET_ZONE_MODE = "set_zone_mode"
     SET_ZONE_MODE_WATER_HEATER = "set_zone_mode_water_heater"
     SET_ZONE_OVERRIDE = "set_zone_override"
-    SET_ZONE_OVERRID_WATER_HEATER = "set_zone_override_water_heater"
+    SET_ZONE_OVERRIDE_WATER_HEATER = "set_zone_override_water_heater"
     SET_SWITCH_OVERRIDE = "set_switch_override"
 
 

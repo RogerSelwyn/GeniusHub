@@ -48,7 +48,7 @@ def async_setup_services(hass: HomeAssistant) -> None:
     async_register_platform_entity_service(
         hass,
         DOMAIN,
-        GeniusHubService.SET_ZONE_OVERRID_WATER_HEATER,
+        GeniusHubService.SET_ZONE_OVERRIDE_WATER_HEATER,
         entity_domain=WATER_HEATER_DOMAIN,
         func=f"async_{GeniusHubService.SET_ZONE_OVERRIDE}",
         schema=SET_ZONE_OVERRIDE_HOT_WATER_SCHEMA,

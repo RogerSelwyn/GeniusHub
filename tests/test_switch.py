@@ -8,7 +8,7 @@ from syrupy.assertion import SnapshotAssertion
 
 from custom_components.geniushub_alt.const import DOMAIN
 from homeassistant.components.switch import DOMAIN as SWITCH_DOMAIN
-from homeassistant.const import ATTR_ENTITY_ID, SERVICE_TURN_ON, Platform
+from homeassistant.const import ATTR_ENTITY_ID, SERVICE_TURN_OFF, SERVICE_TURN_ON, Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import device_registry as dr, entity_registry as er
 
@@ -68,3 +68,33 @@ async def test_turn_on_override_duration(
         )
 
     mock_set_override.assert_awaited_once_with(ANY, 1, expected_duration)
+
+
+@pytest.mark.usefixtures("mock_geniushub_cloud")
+@pytest.mark.parametrize(
+    ("domain", "service", "service_data", "expected_mode"),
+    [
+        pytest.param(SWITCH_DOMAIN, SERVICE_TURN_OFF, {}, "timer", id="turn_off"),
+    ],
+)
+async def test_turn_off(
+    hass: HomeAssistant,
+    mock_cloud_config_entry: MockConfigEntry,
+    domain: str,
+    service: str,
+    service_data: dict[str, int],
+    expected_mode: str,
+) -> None:
+    """Test turning on a switch zone overrides it for a duration in seconds."""
+    with patch("custom_components.geniushub_alt.PLATFORMS", [Platform.SWITCH]):
+        await setup_integration(hass, mock_cloud_config_entry)
+
+    with patch("geniushubclient.zone.GeniusZone.set_mode", autospec=True) as mock_set_mode:
+        await hass.services.async_call(
+            domain,
+            service,
+            {ATTR_ENTITY_ID: "switch.bedroom_socket", **service_data},
+            blocking=True,
+        )
+
+    mock_set_mode.assert_awaited_once_with(ANY, expected_mode)
