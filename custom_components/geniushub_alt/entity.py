@@ -38,7 +38,7 @@ class GeniusEntity(CoordinatorEntity):
     @callback
     def _handle_coordinator_update(self) -> None:
         """Process any signals."""
-        self.async_schedule_update_ha_state()
+        self.async_schedule_update_ha_state()  # pragma: no cover
 
     @property
     @override

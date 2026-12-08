@@ -43,3 +43,21 @@ async def test_local_all_sensors(
         await setup_integration(hass, mock_local_config_entry)
 
     await snapshot_platform(hass, entity_registry, snapshot, mock_local_config_entry.entry_id)
+
+
+@pytest.mark.usefixtures("mock_geniushub_local")
+async def test_refresh_sensors(
+    hass: HomeAssistant,
+    mock_local_config_entry: MockConfigEntry,
+    entity_registry: er.EntityRegistry,
+    snapshot: SnapshotAssertion,
+) -> None:
+    """Test the creation of the Genius Hub sensors."""
+    with patch("custom_components.geniushub_alt.PLATFORMS", [Platform.SENSOR]):
+        await setup_integration(hass, mock_local_config_entry)
+
+    coordinator = mock_local_config_entry.runtime_data
+    await coordinator.async_refresh()
+    await hass.async_block_till_done()
+
+    await snapshot_platform(hass, entity_registry, snapshot, mock_local_config_entry.entry_id)

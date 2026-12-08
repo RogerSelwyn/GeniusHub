@@ -2,9 +2,20 @@
 
 from geniushubclient import GeniusHub
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.const import CONF_HOST, CONF_MAC, CONF_PASSWORD, CONF_TOKEN, CONF_USERNAME, Platform
+from homeassistant.const import (
+    CONF_HOST,
+    CONF_MAC,
+    CONF_PASSWORD,
+    CONF_TOKEN,
+    CONF_USERNAME,
+    Platform,
+)
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import config_validation as cv, device_registry as dr, entity_registry as er
+from homeassistant.helpers import (
+    config_validation as cv,
+    device_registry as dr,
+    entity_registry as er,
+)
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.typing import ConfigType
 
@@ -33,14 +44,19 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:  # pylin
 
 async def async_setup_entry(hass: HomeAssistant, entry: GeniusHubConfigEntry) -> None:
     """Create a Genius Hub system."""
+    # TODO: Remove this since no migration for this fork
     if CONF_TOKEN in entry.data and CONF_MAC in entry.data:
         entity_registry = er.async_get(hass)
-        registry_entries = er.async_entries_for_config_entry(entity_registry, entry.entry_id)
+        registry_entries = er.async_entries_for_config_entry(
+            entity_registry, entry.entry_id
+        )
         for reg_entry in registry_entries:
             if reg_entry.unique_id.startswith(entry.data[CONF_MAC]):
                 entity_registry.async_update_entity(
                     reg_entry.entity_id,
-                    new_unique_id=reg_entry.unique_id.replace(entry.data[CONF_MAC], entry.entry_id),
+                    new_unique_id=reg_entry.unique_id.replace(
+                        entry.data[CONF_MAC], entry.entry_id
+                    ),
                 )
 
     session = async_get_clientsession(hass)

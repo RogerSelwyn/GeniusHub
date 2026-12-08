@@ -39,9 +39,15 @@ def mock_geniushub_client() -> Generator[AsyncMock]:
 
 
 @pytest.fixture(scope="package")
-def zones() -> list[dict[str, Any]]:
+def zones_cloud() -> list[dict[str, Any]]:
     """Return a list of zones."""
     return load_json_array_fixture("zones_cloud_test_data.json", DOMAIN)
+
+
+@pytest.fixture(scope="package")
+def zones_local() -> list[dict[str, Any]]:
+    """Return a list of zones."""
+    return load_json_array_fixture("zones_local_test_data.json", DOMAIN)
 
 
 @pytest.fixture(scope="package")
@@ -64,7 +70,7 @@ def issues() -> list[dict[str, Any]]:
 
 @pytest.fixture
 def mock_geniushub_cloud(
-    zones: list[dict[str, Any]],  # pylint: disable=redefined-outer-name
+    zones_cloud: list[dict[str, Any]],  # pylint: disable=redefined-outer-name
     devices_cloud: list[dict[str, Any]],  # pylint: disable=redefined-outer-name
     issues: list[dict[str, Any]],  # pylint: disable=redefined-outer-name
 ) -> Generator[MagicMock]:
@@ -74,9 +80,9 @@ def mock_geniushub_cloud(
         autospec=True,
     ) as mock_client:
         client = mock_client.return_value
-        genius_zones = [GeniusZone(z["id"], z, client) for z in zones]
-        client.zone_by_id = {z["id"]: GeniusZone(z["id"], z, client) for z in zones}
-        client.zone_by_name = {z["name"]: GeniusZone(z["id"], z, client) for z in zones}
+        genius_zones = [GeniusZone(z["id"], z, client) for z in zones_cloud]
+        client.zone_by_id = {z["id"]: GeniusZone(z["id"], z, client) for z in zones_cloud}
+        client.zone_by_name = {z["name"]: GeniusZone(z["id"], z, client) for z in zones_cloud}
         client.zone_objs = genius_zones
         client._zones = genius_zones  # noqa: SLF001
         genius_devices = [GeniusDevice(d["id"], d, client) for d in devices_cloud]
@@ -90,7 +96,7 @@ def mock_geniushub_cloud(
 
 @pytest.fixture
 def mock_geniushub_local(
-    zones: list[dict[str, Any]],  # pylint: disable=redefined-outer-name
+    zones_local: list[dict[str, Any]],  # pylint: disable=redefined-outer-name
     devices_local: list[dict[str, Any]],  # pylint: disable=redefined-outer-name
     issues: list[dict[str, Any]],  # pylint: disable=redefined-outer-name
 ) -> Generator[MagicMock]:
@@ -100,9 +106,9 @@ def mock_geniushub_local(
         autospec=True,
     ) as mock_client:
         client = mock_client.return_value
-        genius_zones = [GeniusZone(z["id"], z, client) for z in zones]
-        client.zone_by_id = {z["id"]: GeniusZone(z["id"], z, client) for z in zones}
-        client.zone_by_name = {z["name"]: GeniusZone(z["id"], z, client) for z in zones}
+        genius_zones = [GeniusZone(z["id"], z, client) for z in zones_local]
+        client.zone_by_id = {z["id"]: GeniusZone(z["id"], z, client) for z in zones_local}
+        client.zone_by_name = {z["name"]: GeniusZone(z["id"], z, client) for z in zones_local}
         client.zone_objs = genius_zones
         client._zones = genius_zones  # noqa: SLF001
         genius_devices = [GeniusDevice(d["id"], d, client) for d in devices_local]
