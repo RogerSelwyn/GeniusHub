@@ -9,7 +9,10 @@ import requests
 from geniushubclient import GeniusHub
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+from homeassistant.helpers.update_coordinator import (
+    DataUpdateCoordinator,
+    UpdateFailedUnreachable,
+)
 
 from .const import DOMAIN, SCAN_INTERVAL
 
@@ -50,17 +53,17 @@ class GeniusCoordinator(DataUpdateCoordinator):
             aiohttp.ClientResponseError,
             aiohttp.ClientConnectorError,
         ) as api_err:
-            raise UpdateFailed(
+            raise UpdateFailedUnreachable(
                 translation_domain=DOMAIN,
                 translation_key="error_communicating_with_api",
             ) from api_err
         except aiohttp.ClientPayloadError as api_err:
-            raise UpdateFailed(
+            raise UpdateFailedUnreachable(
                 translation_domain=DOMAIN,
                 translation_key="error_communicating_with_api",
             ) from api_err
         except (TimeoutError, requests.exceptions.Timeout) as timeout_err:
-            raise UpdateFailed(
+            raise UpdateFailedUnreachable(
                 translation_domain=DOMAIN,
                 translation_key="timeout_communicating_with_api",
             ) from timeout_err
