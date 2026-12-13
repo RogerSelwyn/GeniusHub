@@ -6,11 +6,10 @@ from aiohttp import ClientPayloadError, ClientResponseError
 from pytest_homeassistant.common import MockConfigEntry
 
 from custom_components.geniushub_alt import DOMAIN
-from homeassistant.components.sensor import DOMAIN as SENSOR_DOMAIN
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import CONF_HOST, CONF_MAC, CONF_PASSWORD, CONF_TOKEN, CONF_USERNAME
 from homeassistant.core import HomeAssistant
-from homeassistant.helpers import device_registry as dr, entity_registry as er
+from homeassistant.helpers import device_registry as dr
 
 
 async def test_cloud_setup(
