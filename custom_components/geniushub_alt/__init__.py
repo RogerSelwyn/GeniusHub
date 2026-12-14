@@ -78,9 +78,15 @@ def _create_hub_devices(
 ):
     device_registry = dr.async_get(hass)
     hub_identifiers = (DOMAIN, hub_uid)
+    connections = (
+        {(dr.CONNECTION_NETWORK_MAC, dr.format_mac(hub_uid))}
+        if api == "local"
+        else None
+    )
     hub = device_registry.async_get_or_create(
         config_entry_id=entry.entry_id,
         identifiers={hub_identifiers},
+        connections=connections,
         name=hub_uid,
         manufacturer=ATTR_MANUFACTURER,
         model=f"{api} API",

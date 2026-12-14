@@ -6,8 +6,8 @@ import socket
 from typing import Any, override
 
 import aiohttp
-from geniushubclient import GeniusService
 
+from geniushubclient import GeniusService
 from homeassistant.config_entries import (
     SOURCE_RECONFIGURE,
     ConfigFlow,
