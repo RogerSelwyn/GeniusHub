@@ -1,5 +1,40 @@
 # Changelog
 
+## v3.2.2 (2026/12/14)
+### 🧰 Maintenance
+- [Use UpdateFailedUnreachable](https://github.com/RogerSelwyn/GeniusHub/commit/c19d4569e3e07fc5cd8e4883a7395418a858567b) - @RogerSelwyn
+- [Add connectivity method](https://github.com/RogerSelwyn/GeniusHub/commit/33444d17ea4b7967190aa269154817d0a0c74ce0) - @RogerSelwyn
+- [Remove redundant code](https://github.com/RogerSelwyn/GeniusHub/commit/d5a2aea30c604aeb10465c167698927aed3ca9c9) - @RogerSelwyn
+- [Add hub connection for v3 api](https://github.com/RogerSelwyn/GeniusHub/commit/5f650e5dd3338d3219a270c8036d0da35a8f5140) - @RogerSelwyn
+
+### ⬆️ Dependencies
+- [update dependency ruff to v0.17.6 (#50)](https://github.com/RogerSelwyn/GeniusHub/commit/e18bea5d5805e1fba7f6f841d77e1deaca4a1482) - @renovate[bot]
+- [update dependency ruff to v0.17.7 (#51)](https://github.com/RogerSelwyn/GeniusHub/commit/ee3f756221c6dbbd8d00379e3d312ab9399e5128) - @renovate[bot]
+
+### 📚 Documentation
+- [Update docs to show this is a custom repository](https://github.com/RogerSelwyn/GeniusHub/commit/6254e168cee196c07ffb8e38c1845519f01abf2f) - @RogerSelwyn
+- [Exclude install instructions from marketplace readme](https://github.com/RogerSelwyn/GeniusHub/commit/cf62c34d802307b4075fcc848d2acc79e77352a2) - @RogerSelwyn
+
+### ✅ Test
+- [Added HA core tests](https://github.com/RogerSelwyn/GeniusHub/commit/4b0b7f33e8966a91e92ddd348f1d431b431e08f5) - @RogerSelwyn
+- [Additional tests for missing items](https://github.com/RogerSelwyn/GeniusHub/commit/732103b3233e9b1cd884579d58774cdd028c109c) - @RogerSelwyn
+- [Add testing for missed/new elements](https://github.com/RogerSelwyn/GeniusHub/commit/f95d37828e257063c5ca68033a355c3c40fdab54) - @RogerSelwyn
+- [Add rudimentary testing for device creation](https://github.com/RogerSelwyn/GeniusHub/commit/7ae3439af5a0f9ddd0fb3974170f3234ef57ddfb) - @RogerSelwyn
+- [Add tests for properties not previously tested](https://github.com/RogerSelwyn/GeniusHub/commit/a56f2a5807494fb662be5d6545d86e5c37e9b7b7) - @RogerSelwyn
+- [Add service testing](https://github.com/RogerSelwyn/GeniusHub/commit/03afa8f0373e08ab9a976739e4aaeb1fa8237b33) - @RogerSelwyn
+- [Updated test description](https://github.com/RogerSelwyn/GeniusHub/commit/820b4f45d54a09e9bb11a37d98ffa7e455caed8a) - @RogerSelwyn
+- [Updated test description](https://github.com/RogerSelwyn/GeniusHub/commit/80b9eedc5f7d905dfeebda5de306fb7394d8f0a1) - @RogerSelwyn
+- [Remove unrequired test](https://github.com/RogerSelwyn/GeniusHub/commit/6abbf78e6da37c656604cd8741c0b80f3d8c8c44) - @RogerSelwyn
+- [Update tests for capability change](https://github.com/RogerSelwyn/GeniusHub/commit/ccd90860891a2362e78a7c0472c524f89b37a8b3) - @RogerSelwyn
+- [Add testing to workflows](https://github.com/RogerSelwyn/GeniusHub/commit/be2380828dcbe0331b99588b03f0e4db0fcbd395) - @RogerSelwyn
+- [Remove unrequired imports from tests](https://github.com/RogerSelwyn/GeniusHub/commit/52740a60154078e67534775ec5a257d06f976ba0) - @RogerSelwyn
+
+### 🔖 Release
+- [Release v3.2.2](https://github.com/RogerSelwyn/GeniusHub/commit/64851951322bd891a6cc0b3f5badaac407bf3b43) - @RogerSelwyn
+
+
+
+
 ## v3.2.1 (2026/11/19)
 ### 🧰 Maintenance
 - [Improve electric switch handling for cloud api](https://github.com/RogerSelwyn/GeniusHub/commit/224b09d57996897e941aedf6cf95050a35340e8a) - @RogerSelwyn
