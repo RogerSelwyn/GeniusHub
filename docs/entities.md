@@ -123,12 +123,16 @@ Many zone/device properties are available via the corresponding entity's state a
 
 This data can be accessed in automations and so on via a value template. For example:
 
+{% raw %}
 ```yaml
-value_template: "{{ state_attr('water_heater.genius_zone_2', 'status').override.setpoint }}"
+value_template: “{{ state_attr('water_heater.genius_zone_2', 'status').override.setpoint }}”
 ```
+{% endraw %}
 
 In the specific case of **Radiator** zones with room sensors:
 
+{% raw %}
 ```yaml
-value_template: "{{ state_attr('climate.genius_zone_12', 'status').occupied }}"
+value_template: “{{ state_attr('climate.genius_zone_12', 'status').occupied }}”
 ```
+{% endraw %}
