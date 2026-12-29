@@ -86,6 +86,7 @@ def mock_geniushub_cloud(
         client.zone_objs = genius_zones
         client._zones = genius_zones  # noqa: SLF001
         genius_devices = [GeniusDevice(d["id"], d, client) for d in devices_cloud]
+        client.device_by_id = {d["id"]: GeniusDevice(d["id"], d, client) for d in devices_cloud}
         client.device_objs = genius_devices
         client._devices = genius_devices  # noqa: SLF001
         client.issues = issues
@@ -112,6 +113,7 @@ def mock_geniushub_local(
         client.zone_objs = genius_zones
         client._zones = genius_zones  # noqa: SLF001
         genius_devices = [GeniusDevice(d["id"], d, client) for d in devices_local]
+        client.device_by_id = {d["id"]: GeniusDevice(d["id"], d, client) for d in devices_local}
         client.device_objs = genius_devices
         client._devices = genius_devices  # noqa: SLF001
         client.issues = issues

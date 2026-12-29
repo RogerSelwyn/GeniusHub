@@ -76,6 +76,24 @@ async def async_unload_entry(hass: HomeAssistant, entry: GeniusHubConfigEntry) -
     await hass.config_entries.async_unload_platforms_or_raise(entry, PLATFORMS)
 
 
+async def async_remove_config_entry_device(
+    hass: HomeAssistant,
+    entry: GeniusHubConfigEntry,
+    device_entry: dr.DeviceEntry,
+) -> bool:
+    """Allow removing a device that no longer reports."""
+    known_devices = entry.runtime_data.data
+
+    if device_entry.serial_number and device_entry.serial_number.startswith(ZONE_ID):
+        zone_id = device_entry.serial_number.removeprefix(ZONE_ID)
+        return int(zone_id) not in known_devices.zone_by_id
+    if device_entry.serial_number and device_entry.serial_number.startswith(DEVICE_ID):
+        device_id = device_entry.serial_number.removeprefix(DEVICE_ID)
+        return device_id not in known_devices.device_by_id
+
+    return False
+
+
 def _create_hub_devices(
     hass: HomeAssistant,
     entry: GeniusHubConfigEntry,
