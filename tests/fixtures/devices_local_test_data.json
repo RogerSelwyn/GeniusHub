@@ -14,6 +14,13 @@
   {
     "id": "11",
     "type": "Radiator Valve",
+    "childValues": { "WATER_TEMPERATURE": {
+      "addr": "WATER_TEMPERATURE",
+      "path": "site/0xE5324760/8",
+      "type": "Float",
+      "val": 18.329999923706055
+      }
+    },
     "assignedZones": [{ "name": "Lounge" }],
     "state": { "batteryLevel": 43, "setTemperature": 4 },
     "_state": {"wakeupInterval": 10, "lastComms": 1795708288}

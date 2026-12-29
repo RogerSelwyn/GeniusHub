@@ -1285,6 +1285,7 @@
       'state': dict({
         'set_temperature': 4,
         'wakeup_interval': 10,
+        'water_temperature': 18.329999923706055,
       }),
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),
@@ -2368,6 +2369,7 @@
       'state': dict({
         'set_temperature': 4,
         'wakeup_interval': 10,
+        'water_temperature': 18.329999923706055,
       }),
       <EntityStateAttribute.UNIT_OF_MEASUREMENT: 'unit_of_measurement'>: <UnitOfRatio.PERCENTAGE: '%'>,
     }),

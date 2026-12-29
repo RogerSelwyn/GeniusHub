@@ -76,6 +76,13 @@ class GeniusDevice(GeniusEntity):
         attrs["state"] = {
             GH_DEVICE_ATTRS[k]: v for k, v in state.items() if k in GH_DEVICE_ATTRS
         }
+        if (
+            self._device._raw.get("childValues")  # noqa: SLF001 # only via v3 API
+            and "WATER_TEMPERATURE" in self._device._raw["childValues"]  # noqa: SLF001
+        ):
+            attrs["state"]["water_temperature"] = self._device._raw["childValues"][  # noqa: SLF001
+                "WATER_TEMPERATURE"
+            ]["val"]
 
         return attrs
 
@@ -148,6 +155,10 @@ class GeniusZone(GeniusEntity):
     def extra_state_attributes(self) -> dict[str, Any]:
         """Return the device state attributes."""
         status = {k: v for k, v in self._zone.data.items() if k in GH_ZONE_ATTRS}
+
+        if self._zone._raw.get("bPrimaryZone"):  # noqa: SLF001 # only via v3 API
+            status["primary_zone"] = self._zone._raw["bPrimaryZone"]  # noqa: SLF001
+
         return {"status": status}
 
     @property
