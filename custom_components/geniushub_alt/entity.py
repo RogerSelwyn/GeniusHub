@@ -14,12 +14,13 @@ from homeassistant.util import dt as dt_util
 
 from .const import (
     ATTR_MANUFACTURER,
+    DEVICE_SERIAL_NO,
     DOMAIN,
     GH_DEVICE_ATTRS,
     GH_ZONE_ATTRS,
     IDENTIFIER_DEVICE,
     IDENTIFIER_ZONE,
-    SERIAL_NO,
+    ZONE_SERIAL_NO,
     GeniusHubServiceArgument,
 )
 from .coordinator import GeniusCoordinator
@@ -56,7 +57,7 @@ class GeniusDevice(GeniusEntity):
 
         self._device = device
         self._unique_id = f"{coordinator.hub_uid}_device_{device.id}"
-        self._last_comms: datetime | None = None
+        self._last_comms: datetime | None = self._check_last_comms()
         self._state_attr = None
         self._hub = coordinator
 
@@ -107,18 +108,22 @@ class GeniusDevice(GeniusEntity):
             name=name,
             manufacturer=ATTR_MANUFACTURER,
             model=model,
-            serial_number=SERIAL_NO.format("Device", self._device.id),
+            serial_number=DEVICE_SERIAL_NO.format(self._device.id),
         )
 
     @override
     @callback
     def _handle_coordinator_update(self) -> None:
         """Update an entity's state data."""
+        self._last_comms = self._check_last_comms()
+        self.async_write_ha_state()
+
+    def _check_last_comms(self) -> None:
         if (state := self._device.data.get("_state")) and (
             last_comms := state.get("lastComms")
         ) is not None:  # only via v3 API
-            self._last_comms = dt_util.utc_from_timestamp(last_comms)
-            self.async_write_ha_state()
+            return dt_util.utc_from_timestamp(last_comms)
+        return None
 
 
 class GeniusZone(GeniusEntity):
@@ -162,7 +167,7 @@ class GeniusZone(GeniusEntity):
             via_device_id=via_device.id,
             manufacturer=ATTR_MANUFACTURER,
             model=f"{self._zone.data['type'].title()} Zone",
-            serial_number=SERIAL_NO.format("Zone", self._zone.id),
+            serial_number=ZONE_SERIAL_NO.format(self._zone.id),
         )
 
 

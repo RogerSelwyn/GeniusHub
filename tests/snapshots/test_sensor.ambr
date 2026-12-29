@@ -1281,6 +1281,7 @@
       <EntityStateAttribute.DEVICE_CLASS: 'device_class'>: 'battery',
       <EntityStateAttribute.FRIENDLY_NAME: 'friendly_name'>: 'Radiator Valve 11',
       <EntityStateAttribute.ICON: 'icon'>: 'mdi:battery-unknown',
+      'last_comms': '2026-11-26T15:51:28+00:00',
       'state': dict({
         'set_temperature': 4,
         'wakeup_interval': 10,

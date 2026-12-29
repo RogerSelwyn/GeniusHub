@@ -53,24 +53,22 @@ class GeniusCoordinator(DataUpdateCoordinator):
             aiohttp.ClientResponseError,
             aiohttp.ClientConnectorError,
         ) as api_err:
-            raise UpdateFailedUnreachable(
-                translation_domain=DOMAIN,
-                translation_key="error_communicating_with_api",
-            ) from api_err
+            self._raise_error("error_communicating_with_api", api_err)
+
         except aiohttp.ClientPayloadError as api_err:
-            raise UpdateFailedUnreachable(
-                translation_domain=DOMAIN,
-                translation_key="error_communicating_with_api",
-            ) from api_err
+            self._raise_error("error_communicating_with_api", api_err)
         except (TimeoutError, requests.exceptions.Timeout) as timeout_err:
-            raise UpdateFailedUnreachable(
-                translation_domain=DOMAIN,
-                translation_key="timeout_communicating_with_api",
-            ) from timeout_err
+            self._raise_error("timeout_communicating_with_api", timeout_err)
 
         self.make_debug_log_entries()
 
         return self.client
+
+    def _raise_error(self, key, err):
+        raise UpdateFailedUnreachable(
+            translation_domain=DOMAIN,
+            translation_key=key,
+        ) from err
 
     def make_debug_log_entries(self) -> None:
         """Make any useful debug log entries."""

@@ -34,7 +34,10 @@ class GeniusHubServiceArgument(StrEnum):
 ATTR_MANUFACTURER = "GeniusHub"
 IDENTIFIER_ZONE = "zone-{0}"
 IDENTIFIER_DEVICE = "device-{0}"
-SERIAL_NO = "{0} Id: {1}"
+DEVICE_ID = "Device Id: "
+DEVICE_SERIAL_NO = DEVICE_ID + "{0}"
+ZONE_ID = "Zone Id: "
+ZONE_SERIAL_NO = ZONE_ID + "{0}"
 
 ### __init__ Constants Start ###
 MAC_ADDRESS_REGEXP = r"^([0-9A-F]{2}:){5}([0-9A-F]{2})$"

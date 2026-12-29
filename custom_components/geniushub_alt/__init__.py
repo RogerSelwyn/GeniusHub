@@ -14,7 +14,14 @@ from homeassistant.helpers import config_validation as cv, device_registry as dr
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
 from homeassistant.helpers.typing import ConfigType
 
-from .const import ATTR_MANUFACTURER, DOMAIN, IDENTIFIER_ZONE, SERIAL_NO
+from .const import (
+    ATTR_MANUFACTURER,
+    DEVICE_ID,
+    DOMAIN,
+    IDENTIFIER_ZONE,
+    ZONE_ID,
+    ZONE_SERIAL_NO,
+)
 from .coordinator import GeniusCoordinator
 from .services import async_setup_services
 
@@ -99,5 +106,5 @@ def _create_hub_devices(
             name=zone.name,
             manufacturer=ATTR_MANUFACTURER,
             model=zone.name,
-            serial_number=SERIAL_NO.format("Zone", zone.id),
+            serial_number=ZONE_SERIAL_NO.format(zone.id),
         )
