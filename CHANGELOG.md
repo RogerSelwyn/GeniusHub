@@ -1,6 +1,35 @@
 # Changelog
 
 ## v3.3.1 (2026/12/29)
+### ✨ Enhancements
+- [Add ability to remove stale devices](https://github.com/RogerSelwyn/GeniusHub/commit/482f250a5fa9f92ffadbc016fe5aaace8f7bd7df) - @RogerSelwyn
+- [Add primary_zone info and valve water temperature (where available)](https://github.com/RogerSelwyn/GeniusHub/commit/50a6c857ad3bd142f3e738a11660b7f34cd9771f) - @RogerSelwyn
+
+### 🐛 Fixes
+- [Fix missing primary_zone infor when False](https://github.com/RogerSelwyn/GeniusHub/commit/446cb08d2f03e63abcad5985ed1cf46319d343bf) - @RogerSelwyn
+
+### 🧰 Maintenance
+- [Add last_comms info at startup](https://github.com/RogerSelwyn/GeniusHub/commit/75c4a0e25351841623be39dfc3c2f9e6f97b1e22) - @RogerSelwyn
+
+### ⬆️ Dependencies
+- [update dependency ruff to v0.17.8 (#53)](https://github.com/RogerSelwyn/GeniusHub/commit/2f7b0fb7e3374cd370436449ff8dbf19bacba500) - @renovate[bot]
+
+### 📚 Documentation
+- [Fix value_template quotes in entities documentation](https://github.com/RogerSelwyn/GeniusHub/commit/79dd2a367d28f9aaba0de6c52afcf8c02c3ee1fa) - @RogerSelwyn
+- [Update changelog with release notes](https://github.com/RogerSelwyn/GeniusHub/commit/796138ed6515d6051ebefcc4d1e4254fe23526e4) - @actions-user
+- [Update changelog with release notes](https://github.com/RogerSelwyn/GeniusHub/commit/0fc35356259820061bde20df2778747f6fcf6e1e) - @actions-user
+
+### ✅ Test
+- [Remove redundant device_registry setup](https://github.com/RogerSelwyn/GeniusHub/commit/3dfcc558e3ddbe5a693a6d727257e83559774670) - @RogerSelwyn
+
+### 🔖 Release
+- [Release v3.3.0](https://github.com/RogerSelwyn/GeniusHub/commit/815c2c79f18ef0a1b896edb10932898729aba401) - @RogerSelwyn
+- [Release v3.3.1](https://github.com/RogerSelwyn/GeniusHub/commit/394538c4aef7eff269f694b9cc19a863ab4e302e) - @RogerSelwyn
+
+
+
+
+## v3.3.1 (2026/12/29)
 ### 🐛 Fixes
 - [Fix missing primary_zone infor when False](https://github.com/RogerSelwyn/GeniusHub/commit/446cb08d2f03e63abcad5985ed1cf46319d343bf) - @RogerSelwyn
 
