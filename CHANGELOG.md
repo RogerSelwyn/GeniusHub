@@ -1,5 +1,15 @@
 # Changelog
 
+## v3.3.1 (2026/12/29)
+### 🐛 Fixes
+- [Fix missing primary_zone infor when False](https://github.com/RogerSelwyn/GeniusHub/commit/446cb08d2f03e63abcad5985ed1cf46319d343bf) - @RogerSelwyn
+
+### 🔖 Release
+- [Release v3.3.1](https://github.com/RogerSelwyn/GeniusHub/commit/394538c4aef7eff269f694b9cc19a863ab4e302e) - @RogerSelwyn
+
+
+
+
 ## v3.3.0 (2026/12/29)
 ### ✨ Enhancements
 - [Add ability to remove stale devices](https://github.com/RogerSelwyn/GeniusHub/commit/482f250a5fa9f92ffadbc016fe5aaace8f7bd7df) - @RogerSelwyn
