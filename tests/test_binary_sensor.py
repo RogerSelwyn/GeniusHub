@@ -26,7 +26,6 @@ async def test_cloud_all_sensors(
         await setup_integration(hass, mock_cloud_config_entry)
 
     await snapshot_platform(hass, entity_registry, snapshot, mock_cloud_config_entry.entry_id)
-    device_registry = dr.async_get(hass)
     devices = dr.async_entries_for_config_entry(device_registry, mock_cloud_config_entry.entry_id)
     assert len(devices) == 16
 
